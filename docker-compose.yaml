@@ -46,6 +46,8 @@ services:
       dockerfile: ./jupyter/Dockerfile
     volumes:
       - ./work:/home/jovyan/work
+      - ./pipeline.conf:/home/jovyan/pipeline.conf
+      - ./data_ingestion.ipynb:/home/jovyan/data_ingestion.ipynb
     ports:
       - 8888:8888
     command: "start-notebook.sh --NotebookApp.token="
